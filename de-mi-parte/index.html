@@ -1,8 +1,225 @@
-<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacidad y soporte · De mi parte</title>
-<style>html{color-scheme:light;background:#faf6ee;color:#302823}body{max-width:41rem;margin:auto;padding:3rem 1.3rem 5rem;font:1.05rem/1.6 system-ui,sans-serif}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2.5rem,8vw,4rem);font-weight:400}h2{margin-top:2rem}header{color:#8b2934;border-bottom:1px solid #cabdaa;padding-bottom:.7rem}a{color:#81212e}footer{margin-top:3rem;color:#62564b}</style></head><body><header>De mi parte</header><main>
-<h1>Privacidad y soporte</h1><p>En la versión de prueba puedes escribir una carta, registrar cómo estás y ensayar con personas ficticias.</p>
-<h2>Tu carta</h2><p>La versión para iPhone guarda tu carta en el almacenamiento privado de la app, protegido por iOS y excluido del respaldo. Si eliminas la app, se pierde esa copia. Puedes conservar otra mediante «Compartir mi carta». Tú eliges la aplicación o la persona que la recibe. En la muestra web, la carta solo dura mientras la página esté abierta.</p>
-<h2>Tu registro y tus preferencias</h2><p>La fecha de tu último «Estoy bien», el ritmo, el orden de los perfiles de ejemplo y tus preferencias se guardan en tu dispositivo. El simulacro no envía avisos a otras personas. La aplicación no solicita tu agenda de contactos ni transmite tus cartas a un servidor del desarrollador.</p>
-<h2>Compras</h2><p>La muestra es gratuita. En las pruebas de StoreKit, Apple suministra a la aplicación el producto, el precio y el estado de la suscripción. La aplicación no recibe tus datos bancarios.</p>
-<h2>Contacto</h2><p>Puedes <a href="https://github.com/rodrigofufer/impostor-legal/issues/new">comunicar un problema técnico</a>. Los reportes son públicos. Describe el problema sin incluir tu carta ni datos personales.</p>
-<p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Condiciones de licencia de Apple</a> · <a href="https://www.apple.com/mx/privacy/">Privacidad de Apple</a></p></main><footer>Actualizado el 11 de diciembre de 2026.</footer></body></html>
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d36">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Privacidad y soporte de De mi parte para iPhone y iPad. Consulta cómo se protegen tus cartas, cómo administrar los permisos y cómo eliminar tu cuenta.">
+  <title>Privacidad y soporte · De mi parte</title>
+  <style>
+    :root { color-scheme: light; --ink: #132744; --muted: #486078; --link: #075671; --line: #d0dce1; --peach: #ffc493; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fafaf7; color: #263c53; font: 1.05rem/1.68 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+    .wrap { width: min(67rem, 89%); margin-inline: auto; }
+    h1, h2, .brand { font: 400 2.2rem/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+    h1, h2, h3, p { margin: 0; }
+    h2, h3, strong { color: var(--ink); }
+    h2 { font-size: clamp(1.9rem, 4.1vw, 2.48rem); text-wrap: balance; }
+    h3 { font-size: 1.05rem; line-height: 1.4; margin-block: 1.4rem .35rem; }
+    a { color: var(--link); text-underline-offset: .21em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #dc8048; outline-offset: 4px; border-radius: 3px; }
+    [id] { scroll-margin-top: 1.6rem; }
+    .skip { position: absolute; z-index: 1; left: 1rem; top: -10rem; background: white; padding: .6rem 1rem; }
+    .skip:focus { top: 1rem; }
+    header { background: linear-gradient(150deg, #101d36 25%, #1b3755); color: #fffbf5; }
+    .bar, .hero { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .bar { min-height: 5rem; border-bottom: 1px solid #ffffff30; }
+    .brand { display: flex; align-items: center; gap: .55rem; font-size: 1.55rem; }
+    .brand svg { width: 1.38em; }
+    .bar a { color: #fff5eb; font-weight: 550; font-size: .94rem; padding-block: .6rem; }
+    .hero { padding-block: 2.7rem; }
+    .hero h1 { font-size: clamp(2.9rem, 5.5vw, 4.6rem); margin: .75rem 0 .9rem; }
+    .hero i { color: var(--peach); }
+    .hero p { color: #dbe7f2; max-width: 33rem; line-height: 1.55; }
+    .hero .label, nav h2 { font: 650 .75rem/1.4 system-ui,sans-serif; text-transform: uppercase; letter-spacing: .115em; }
+    .hero .label { color: var(--peach); }
+    .coast { width: 32%; flex-shrink: 0; }
+    .layout { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 43rem); gap: 7%; align-items: start; padding-block: 3.7rem; }
+    nav { position: sticky; top: 2.5rem; }
+    nav h2 { color: var(--muted); margin-bottom: .95rem; }
+    nav a { display: block; border-bottom: 1px solid var(--line); font-size: .96rem; font-weight: 550; text-decoration: none; padding: .78rem 0; }
+    nav a:hover { text-decoration: underline; }
+    main section + section { margin-top: 2.4rem; padding-top: 2.4rem; border-top: 1px solid var(--line); }
+    h2 + p, p + p, ol { margin-top: 1rem; }
+    ol { padding-left: 1.45rem; margin-bottom: 0; }
+    li { padding-left: .25rem; }
+    li + li { margin-top: .5rem; }
+    li::marker { font-weight: 650; color: var(--link); }
+    .note { padding: 1rem 1.2rem; background: #edf3f4; border-left: 3px solid #4b8392; }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-of-type { margin-top: .75rem; }
+    summary { font-weight: 600; padding: .95rem 0; color: var(--link); cursor: pointer; }
+    details p { padding-bottom: 1rem; }
+    .support { font-weight: 600; display: inline-block; text-decoration: none; color: white; background: #183d55; padding: .8rem 1.15rem; border-radius: .55rem; margin-top: 1.15rem; }
+    .support:hover { background: var(--link); }
+    footer { background: #edf2f2; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.7rem; padding-block: 2rem; }
+    footer span { margin-right: auto; }
+    @media (max-width: 48rem) {
+      .bar { min-height: 4.3rem; }
+      .hero { display: block; padding: 2rem 0 0; }
+      .hero h1 { font-size: clamp(2.45rem, 9.6vw, 3.3rem); }
+      .coast { display: block; width: min(74%, 16rem); margin: .35rem 0 0 auto; }
+      .layout { display: block; padding-block: 2rem 3rem; }
+      nav { position: static; margin-bottom: 2.4rem; }
+      nav div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1rem; }
+      nav a { font-size: .94rem; }
+    }
+    @media (max-width: 21rem) {
+      nav div { display: block; }
+      .brand { font-size: 1.22rem; }
+      .bar { gap: .5rem; }
+    }
+    @media (max-height: 30rem) { nav { position: static; } }
+    @media print {
+      header, footer, .support { background: white; }
+      header, .hero i, .hero p, .hero .label, .support { color: black; }
+      .hero, .layout { display: block; padding-block: 1rem; }
+      .coast, .bar a, nav, .brand svg { display: none; }
+      h2, h3 { break-after: avoid; }
+      .support::after { content: " (" attr(href) ")"; }
+    }
+  </style>
+</head>
+<body id="inicio">
+  <a class="skip" href="#privacidad">Ir al contenido</a>
+  <header>
+    <div class="wrap">
+      <div class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M19 2a18 18 0 1 0 18 22l-15 3Z" fill="#ffc493"/>
+            <path d="m17 22 21-13-8 18-5-6-6 4 3-7Z" fill="#fff4db"/>
+            <path d="m24 20 14-11-11 13Z" fill="#d68763"/>
+            <path d="M27 1v7m-3.5-3.5h7" stroke="#ffc493" stroke-width="1.5"/>
+          </svg>
+          <span>De mi <i>parte</i></span>
+        </div>
+        <a href="#soporte">Ir a soporte ↓</a>
+      </div>
+      <div class="hero">
+        <div>
+          <p class="label">iPhone y iPad</p>
+          <h1>Privacidad <i>y soporte</i></h1>
+          <p>Conoce qué se guarda en tu dispositivo, qué cambia al compartir un mensaje y cómo retirar el acceso.</p>
+        </div>
+        <svg class="coast" viewBox="0 0 340 176" aria-hidden="true">
+          <defs>
+            <linearGradient id="luz" x2="100%" y2="15%">
+              <stop stop-color="#ffd597" stop-opacity="0"/>
+              <stop offset="1" stop-color="#ffd597" stop-opacity=".58"/>
+            </linearGradient>
+            <linearGradient id="luna" x2="18%" y2="100%">
+              <stop stop-color="#ffe1aa"/><stop offset="1" stop-color="#fd996f"/>
+            </linearGradient>
+          </defs>
+          <g fill="#ffddaf">
+            <circle cx="48" cy="60" r="1.7"/><circle cx="164" cy="28" r="1"/><circle cx="317" cy="20" r="1.4"/>
+            <path d="m78 13 1.6 6 5.4 1.5-5.4 1.4L78 28l-1.5-6.1-5.5-1.4 5.5-1.5Zm123 54 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
+          </g>
+          <circle fill="url(#luna)" cx="119" cy="87" r="30"/>
+          <path fill="url(#luz)" d="m258 39-207 4v36l207-35Z"/>
+          <g fill="none" stroke-linecap="round">
+            <path stroke="#819ab4" d="M19 119h182m-142 14h27m65 0h26m-142 13h34m71 11h21"/>
+            <path stroke="#f5ad83" stroke-width="2" d="M91 124h60m-44 5h25m-36 5h37m-21 5h30m-36 6h17m-4 6h12m-21 7h10"/>
+            <path stroke="#65809e" d="M0 111q49-3 66-14t40 3m40 4 23-9q14-7 30 1l21 7"/>
+          </g>
+          <path fill="#0c2037" d="m157 125 21-10 30-4 20-19 28-2 18-16 31 1 26-19 9 104-68-5-31-16-58-5Z"/>
+          <path fill="#e5d7c7" d="m249 95 7-45h14l7 41Z"/>
+          <path fill="#8092ab" d="m263 50 2 44 12-3-7-41Z"/>
+          <path fill="#b15139" d="m253 69 19-7 1 9-22 8Zm-3-34 13-11 14 11Z"/>
+          <path fill="#ffda8c" d="M255 36h16v11h-16Z"/>
+          <path d="M250 49h26m-13-13v11m0-23v-6" fill="none" stroke="#13233a" stroke-width="3"/>
+          <path d="M202 141h27m14 9h19m-46 10h35m18 6h26" fill="none" stroke="#557490" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <nav aria-label="Secciones">
+      <h2>En esta página</h2>
+      <div>
+        <a href="#privacidad">En tu dispositivo</a>
+        <a href="#cuenta">Tu cuenta</a>
+        <a href="#compartir">Al compartir</a>
+        <a href="#familia">Familia y pagos</a>
+        <a href="#eliminar">Eliminar tu cuenta</a>
+        <a href="#soporte">Ayuda y soporte</a>
+      </div>
+    </nav>
+    <main>
+      <section id="privacidad">
+        <h2>En tu dispositivo</h2>
+        <p>Las cartas que escribes y los PDF que importas en <strong>Mi espacio</strong> se guardan en el dispositivo. Puedes desbloquear este espacio con Face ID, Touch ID o el código del dispositivo. Las copias locales están protegidas por iOS y se excluyen del respaldo. Conserva los originales en un lugar seguro. Si pierdes el dispositivo o eliminas la app, puedes perder esas copias.</p>
+        <p>Tu historial de «Estoy bien» y tus preferencias también se guardan en el dispositivo. Los recordatorios son locales. El simulacro con personajes ficticios no envía avisos a tus contactos. De mi parte no solicita acceso a tu agenda.</p>
+        <h3>Permisos de iOS</h3>
+        <p>Para grabar un video con sonido, la app necesita acceso a la cámara y al micrófono. Si eliges un video de tu fototeca, la app utiliza el archivo seleccionado. Puedes revisar estos permisos y los de notificaciones en Ajustes.</p>
+      </section>
+      <section id="cuenta">
+        <h2>Tu cuenta y tu correo</h2>
+        <p>Para compartir o recibir contenido dentro de la app necesitas verificar tu correo. Usamos Supabase en Estados Unidos para autenticarte, gestionar tu sesión, almacenar el contenido cifrado y comprobar los permisos. Su servicio de autenticación gestiona la contraseña. La app mantiene tu sesión en memoria.</p>
+        <p>Cuando marcas «Estoy bien» con la sesión iniciada, la fecha también puede registrarse en el servidor. <strong>De mi parte no verifica fallecimientos ni envía contenido automáticamente.</strong></p>
+      </section>
+      <section id="compartir">
+        <h2>Cuando compartes algo</h2>
+        <h3>Cartas, videos y carpetas</h3>
+        <p>Al invitar a alguien con una carta, se sube una copia cifrada. Editar la carta en tu dispositivo no cambia esa copia. Los videos y el contenido de las carpetas se cifran en tu dispositivo antes de subirlos. Esto incluye mensajes, instrucciones, referencias de seguros y bancos, contactos y ubicaciones de documentos.</p>
+        <p>Para administrar el acceso, el servidor guarda los identificadores y correos de quienes participan, permisos, estado de la invitación, tamaño del envío, fechas de carga y de disponibilidad y si se requiere acompañamiento de un adulto. Las personas involucradas pueden ver los correos relacionados con el envío. La app puede registrar la apertura y mostrarla a quien compartió el contenido.</p>
+        <p class="note"><strong>Cada envío tiene su propio código.</strong> Guárdalo en privado y entrégalo solo a la persona elegida. Contiene la llave para abrir el contenido. La app no puede recuperar una llave perdida.</p>
+        <h3>Mensajes para menores</h3>
+        <p>Elige a un adulto de confianza que pueda ver el material y mostrárselo al menor. Comparte el código solo con ese adulto. En una carpeta separada, dirige las referencias financieras únicamente al adulto autorizado. Nunca incluyas contraseñas, NIP, claves de acceso ni números completos de cuenta o tarjeta.</p>
+        <h3>Copias fuera de la app</h3>
+        <p>Si usas el menú Compartir de iOS, tú eliges la persona o la aplicación que recibe la copia. Al retirar un permiso en De mi parte, las copias que alguien ya guardó fuera de la app siguen en su poder.</p>
+      </section>
+      <section id="familia">
+        <h2>Familia y pagos con Apple</h2>
+        <p>En <strong>Mi familia</strong> guardamos el correo, el permiso y el estado de cada invitación. «Solo recibir» permite abrir lo que te hayan dirigido. «Recibir y crear» permite además subir tu propio contenido. Quien administra el plan puede cambiar tus permisos, pero no obtiene acceso a tus mensajes por pagar la suscripción.</p>
+        <p>Si sales del plan o el titular te retira, pierdes los permisos de ese plan. Tus archivos propios se conservan. El código de familia sirve para unirte y no abre los archivos de otros integrantes.</p>
+        <p>Apple gestiona la suscripción mensual y el método de pago. Para asociar una compra con tu cuenta, la app comparte un identificador de cuenta con Apple. El servicio procesa identificadores de transacciones e información sobre vigencia, renovación, periodo de gracia y revocación. Apple no nos entrega el número de tu tarjeta de pago.</p>
+      </section>
+      <section id="eliminar">
+        <h2>Retirar acceso y eliminar tu cuenta</h2>
+        <h3>Para retirar un envío</h3>
+        <p>Retira la invitación de una carta desde <strong>Mi círculo</strong>. Para un video, ve a <strong>Mis videos → Guardados</strong>. Para una carpeta, ve a <strong>Por persona → Mis carpetas</strong>. Elige «Solo yo» para impedir nuevas aperturas o elimina el archivo del servidor. Borra las cartas y los PDF locales por separado en Mi espacio.</p>
+        <h3>Para eliminar tu cuenta de De mi parte</h3>
+        <ol>
+          <li>Inicia sesión y abre <strong>Mi círculo → Mi cuenta</strong>.</li>
+          <li>Selecciona <strong>Eliminar mi cuenta</strong> y escribe de nuevo tu correo.</li>
+          <li>Toca <strong>Eliminar definitivamente mi cuenta</strong> y confirma la eliminación.</li>
+        </ol>
+        <p>Se eliminan de la base de datos activa tu cuenta, tu círculo, los contenidos que subiste y tus participaciones y vínculos asociados. Las invitaciones pendientes que otras personas hayan dirigido a tu correo, las copias externas y los registros de Apple se gestionan por separado.</p>
+        <p class="note"><strong>Eliminar tu cuenta no cancela la renovación en Apple.</strong> Para cancelarla, abre Ajustes, toca tu nombre y entra en Suscripciones. También puedes <a href="https://apps.apple.com/account/subscriptions">administrar tus suscripciones en Apple</a>.</p>
+      </section>
+      <section id="soporte">
+        <h2>Ayuda y soporte</h2>
+        <p>Dentro de la app, toca el signo de interrogación <strong>«?»</strong> para ver los pasos de la pantalla en la que estás.</p>
+        <details>
+          <summary>¿Cómo acepto una invitación familiar?</summary>
+          <p>Entra con el correo verificado de la invitación y abre <strong>Mi familia → Tengo un código familiar</strong>. Pega el código que empieza con M1. La invitación dura siete días. Si venció, pide al titular que genere otra.</p>
+        </details>
+        <details>
+          <summary>¿Por qué no puedo abrir una carpeta o un video?</summary>
+          <p>Comprueba que usas el correo autorizado. Para una carpeta, abre <strong>Por persona → Recibidas</strong>. Para un video, abre <strong>Mis videos → Recibidos</strong>. Usa el código del envío. Si aún no abre, pide a quien lo compartió que revise el permiso y la fecha de apertura.</p>
+        </details>
+        <details>
+          <summary>¿Qué hago si ya pagué y no veo mi plan?</summary>
+          <p>Comprueba que usas la cuenta de Apple de la compra y la cuenta de De mi parte que vinculaste. Abre <strong>Plan familiar → Restaurar suscripción</strong> y actualiza la lista en Mi familia. Evita comprar de nuevo mientras verificas el estado.</p>
+        </details>
+        <h3>Reportar un problema técnico</h3>
+        <p><strong>Los reportes de GitHub son públicos.</strong> Describe solo el error y la pantalla donde ocurrió. Evita nombres, correos, contraseñas, códigos, capturas con datos personales, cartas, documentos, videos e información bancaria.</p>
+        <a class="support" href="https://github.com/rodrigofufer/impostor-legal/issues/new">Abrir reporte público en GitHub ↗</a>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>Actualizado el <time datetime="2026-12-12">12 de diciembre de 2026</time></span>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Licencia de Apple</a>
+      <a href="https://www.apple.com/mx/privacy/">Privacidad de Apple</a>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
