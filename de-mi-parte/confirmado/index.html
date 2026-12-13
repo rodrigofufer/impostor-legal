@@ -26,6 +26,10 @@
 <body>
   <main>
     <img src="../postdata-icono.png" alt="Postdata">
+    <section id="wait" hidden>
+      <h1>Confirmando…</h1>
+      <p>Un momento.</p>
+    </section>
     <section id="ok">
       <div class="mark" aria-hidden="true">✓</div>
       <h1>Correo confirmado</h1>
@@ -42,13 +46,20 @@
     <small><a href="../#soporte">¿Necesitas ayuda?</a></small>
   </main>
   <script>
-    // Supabase reports problems in the hash or the query. Never show or keep tokens.
-    var raw = location.hash.slice(1) + '&' + location.search.slice(1);
-    if (/(^|&)error(_code)?=/.test(raw)) {
-      document.getElementById('ok').hidden = true;
-      document.getElementById('error').hidden = false;
+    // The email links here with token_hash; this page completes the check itself. Never show or keep tokens.
+    var api = 'https://uznhtpiquhgsybkbjpgd.supabase.co/auth/v1', key = 'sb_publishable_pGctlhcKXTq-fwATCUtDVg_ONrgDOJX';
+    var q = new URLSearchParams(location.search.slice(1) + '&' + location.hash.slice(1));
+    var hash = q.get('token_hash'), type = q.get('type');
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+    function fail() { document.getElementById('ok').hidden = true; document.getElementById('error').hidden = false; }
+    function done() { document.getElementById('wait').hidden = true; document.getElementById('ok').hidden = false; }
+    if (q.get('error') || q.get('error_code')) fail();
+    else if (hash && /^(signup|email_change|invite|email)$/.test(type || '')) {
+      document.getElementById('ok').hidden = true; document.getElementById('wait').hidden = false;
+      fetch(api + '/verify', { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: JSON.stringify({ type: type, token_hash: hash }) })
+        .then(function (r) { document.getElementById('wait').hidden = true; if (r.ok) done(); else fail(); })
+        .catch(function () { document.getElementById('wait').hidden = true; fail(); });
     }
-    if (location.hash) history.replaceState(null, '', location.pathname);
   </script>
 </body>
 </html>
