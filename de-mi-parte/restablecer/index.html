@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Nueva contraseña · Postdata</title>
+  <style>
+    :root { color-scheme: light; --ink: #0B1F3A; --coral: #F0563A; --paper: #FAF8F5; --muted: #5E6573; --line: #E8E3DD; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--paper); color: var(--ink); font: 1.05rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 1.5rem; }
+    main { width: min(28rem, 100%); background: #fff; border: 1px solid var(--line); padding: 2.4rem 2rem; text-align: center; }
+    img { width: 4.5rem; height: 4.5rem; display: block; margin: 0 auto 1.4rem; }
+    h1 { font: 400 2rem/1.15 Georgia, "Times New Roman", serif; letter-spacing: -.03em; margin: 0 0 .8rem; }
+    p { margin: 0 0 1rem; color: var(--muted); }
+    .mark { width: 3rem; height: 3rem; margin: 0 auto 1rem; border: 2px solid var(--coral); display: grid; place-items: center; color: var(--coral); font-size: 1.5rem; font-weight: 700; }
+    .btn { display: inline-block; margin-top: .6rem; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; padding: .85rem 1.4rem; }
+    .btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+    small { display: block; margin-top: 1.6rem; color: var(--muted); font-size: .85rem; }
+    small a { color: var(--ink); }
+    [hidden] { display: none; }
+    label { display:block; text-align:left; font-weight:600; font-size:.95rem; margin:.9rem 0 .3rem; }
+    input { width:100%; font:inherit; padding:.75rem .8rem; border:1px solid #CFC8C0; background:#fff; color:var(--ink); }
+    input:focus { outline:2px solid var(--coral); outline-offset:1px; }
+    button.btn { border:0; cursor:pointer; font:inherit; font-weight:600; width:100%; margin-top:1.2rem; }
+    button.btn:disabled { opacity:.5; cursor:default; }
+    .msg { margin-top:1rem; color:#C2410C; font-size:.95rem; min-height:1.4em; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="../postdata-icono.png" alt="Postdata">
+    <section id="form">
+      <h1>Nueva contraseña</h1>
+      <p>Escribe una contraseña nueva de al menos 12 caracteres. Después entra a Postdata con ella.</p>
+      <form id="f" novalidate>
+        <label for="p1">Contraseña nueva</label>
+        <input id="p1" type="password" autocomplete="new-password" minlength="12" required>
+        <label for="p2">Repítela</label>
+        <input id="p2" type="password" autocomplete="new-password" minlength="12" required>
+        <button class="btn" id="go" type="submit">Guardar contraseña</button>
+        <div class="msg" id="msg" role="status"></div>
+      </form>
+    </section>
+    <section id="ok" hidden>
+      <div class="mark" aria-hidden="true">✓</div>
+      <h1>Contraseña guardada</h1>
+      <p>Regresa a Postdata y entra con tu correo y tu contraseña nueva.</p>
+      <a class="btn" href="mx.demiparte.app://">Abrir Postdata</a>
+    </section>
+    <section id="error" hidden>
+      <div class="mark" aria-hidden="true">!</div>
+      <h1>La liga ya no sirve</h1>
+      <p>Las ligas para cambiar la contraseña vencen en una hora y se usan una sola vez. Pide otra desde Postdata o escríbenos.</p>
+    </section>
+    <small><a href="../#soporte">¿Necesitas ayuda?</a></small>
+  </main>
+  <script>
+    var api = 'https://uznhtpiquhgsybkbjpgd.supabase.co/auth/v1', key = 'sb_publishable_pGctlhcKXTq-fwATCUtDVg_ONrgDOJX';
+    var q = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+    var token = q.get('access_token');
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+    function show(id) { ['form','ok','error'].forEach(function (s) { document.getElementById(s).hidden = s !== id; }); }
+    if (!token || q.get('type') !== 'recovery' || q.get('error')) show('error');
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var a = document.getElementById('p1').value, b = document.getElementById('p2').value, msg = document.getElementById('msg'), go = document.getElementById('go');
+      if (a.length < 12) { msg.textContent = 'Usa al menos 12 caracteres.'; return; }
+      if (a !== b) { msg.textContent = 'Las dos contraseñas no coinciden.'; return; }
+      go.disabled = true; msg.textContent = '';
+      fetch(api + '/user', { method: 'PUT', headers: { apikey: key, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify({ password: a }) })
+        .then(function (r) {
+          if (r.ok) { token = null; show('ok'); return; }
+          if (r.status === 401 || r.status === 403) { show('error'); return; }
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            msg.textContent = j.error_code === 'weak_password' ? 'Esa contraseña es muy fácil de adivinar. Prueba otra.' : j.error_code === 'same_password' ? 'Usa una contraseña distinta a la anterior.' : 'No se pudo guardar. Intenta de nuevo.';
+            go.disabled = false;
+          });
+        })
+        .catch(function () { msg.textContent = 'Sin conexión. Intenta de nuevo.'; go.disabled = false; });
+    });
+  </script>
+</body>
+</html>
